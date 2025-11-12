@@ -1,0 +1,38 @@
+const int EN1  = 5;   // PWM pin (speed) for Motor 1
+const int DIR1 = 4;   // Direction pin for Motor 1
+
+// Motor 2 (Channel 2) pin definitions
+const int EN2  = 6;   // PWM pin (speed) for Motor 2
+const int DIR2 = 7;   // Direction pin for Motor 2
+
+void setup() {
+  pinMode(EN1, OUTPUT);
+  pinMode(DIR1, OUTPUT);
+
+  pinMode(EN2, OUTPUT);
+  pinMode(DIR2, OUTPUT);
+}
+
+void loop() {
+  // Move both motors forward
+  digitalWrite(DIR1, HIGH);
+  analogWrite(EN1, 200);  // Speed: 0-255
+  digitalWrite(DIR2, HIGH);
+  analogWrite(EN2, 200);
+
+  delay(2000);
+
+  // Move both motors backward
+  digitalWrite(DIR1, LOW);
+  analogWrite(EN1, 200);
+  digitalWrite(DIR2, LOW);
+  analogWrite(EN2, 200);
+
+  delay(2000);
+
+  // Stop both motors
+  analogWrite(EN1, 0);
+  analogWrite(EN2, 0);
+
+  delay(1000);
+}
